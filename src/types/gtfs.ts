@@ -96,14 +96,12 @@ export type RequiredGtfsFile = (typeof REQUIRED_GTFS_FILES)[number];
 export function parseWheelchairBoarding(
   value: string | undefined
 ): WheelchairBoarding | null {
-  if (value === undefined || value.trim() === "") {
-    return null;
+  switch (value?.trim()) {
+    case "0": return 0;
+    case "1": return 1;
+    case "2": return 2;
+    default: return null;
   }
-  const n = Number(value);
-  if (n === 0 || n === 1 || n === 2) {
-    return n;
-  }
-  return null;
 }
 
 export function wheelchairLabel(value: WheelchairBoarding | null): string {

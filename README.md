@@ -1,55 +1,8 @@
 # GTFS Accessibility Auditor
 
-Audit static GTFS feeds for wheelchair-accessibility coverage, data quality, route gaps, and pathway reachability.
+Find stops with missing wheelchair information and routes where riders may encounter gaps. The auditor reads local GTFS files and writes an HTML report for review and JSON for automated checks.
 
-The CLI reads local GTFS text files. It produces deterministic JSON and HTML reports. It needs no API key or external service.
-
-## Value
-
-Transit data teams can find missing accessibility values before riders depend on them.
-
-The report links each finding to a feed entity, field, severity, and recommendation.
-
-The pathway audit shows whether accessible entrances connect to platform locations.
-
-## Results
-
-The audit reports:
-
-- Wheelchair boarding coverage for passenger locations.
-- Accessible, inaccessible, unknown, and missing stop values.
-- Trip wheelchair accessibility coverage.
-- Invalid values, duplicate stops, orphan references, and trips without stops.
-- Route-level accessibility gaps.
-- Pathway graph coverage between accessible entrances and platform locations.
-- Invalid pathway references and unlinked station locations.
-- An explained score from 0 through 100.
-
-The score has five components. Pathway findings remain separate because pathway files are optional.
-
-| Score component | Weight |
-|---|---:|
-| Accessibility data coverage | 30 percent |
-| Accessible stop share | 30 percent |
-| Data quality | 15 percent |
-| Trip accessibility data | 15 percent |
-| Route-level equity | 10 percent |
-
-## Architecture
-
-The loader streams each CSV file and keeps typed feed rows in memory.
-
-The audit modules calculate independent summaries. The report layer serializes the same report as JSON or HTML.
-
-| Directory | Purpose |
-|---|---|
-| src/ingest | Stream CSV rows and load optional GTFS files. |
-| src/audit | Audit stops, trips, routes, and pathway graphs. |
-| src/scoring | Calculate weighted score components. |
-| src/reports | Write JSON and self-contained HTML. |
-| src/types | Define GTFS and report contracts. |
-| fixtures | Store a small feed with known gaps. |
-| tests | Verify core behavior and integration output. |
+[Development plan and acceptance checks](DIRECTION.md)
 
 ## Setup
 
@@ -111,6 +64,53 @@ node dist/cli.js audit ./my-feed --format html
 The default output directory is ./report-output.
 
 The default format is both.
+
+## Reading the audit
+
+Transit data teams can find missing accessibility values before riders depend on them.
+
+The report links each finding to a feed entity, field, severity, and recommendation.
+
+The pathway audit shows whether accessible entrances connect to platform locations.
+
+## Results
+
+The audit reports:
+
+- Wheelchair boarding coverage for passenger locations.
+- Accessible, inaccessible, unknown, and missing stop values.
+- Trip wheelchair accessibility coverage.
+- Invalid values, duplicate stops, orphan references, and trips without stops.
+- Route-level accessibility gaps.
+- Pathway graph coverage between accessible entrances and platform locations.
+- Invalid pathway references and unlinked station locations.
+- An explained score from 0 through 100.
+
+The score has five components. Pathway findings remain separate because pathway files are optional.
+
+| Score component | Weight |
+|---|---:|
+| Accessibility data coverage | 30 percent |
+| Accessible stop share | 30 percent |
+| Data quality | 15 percent |
+| Trip accessibility data | 15 percent |
+| Route-level equity | 10 percent |
+
+## Architecture
+
+The loader streams each CSV file and keeps typed feed rows in memory.
+
+The audit modules calculate independent summaries. The report layer serializes the same report as JSON or HTML.
+
+| Directory | Purpose |
+|---|---|
+| src/ingest | Stream CSV rows and load optional GTFS files. |
+| src/audit | Audit stops, trips, routes, and pathway graphs. |
+| src/scoring | Calculate weighted score components. |
+| src/reports | Write JSON and self-contained HTML. |
+| src/types | Define GTFS and report contracts. |
+| fixtures | Store a small feed with known gaps. |
+| tests | Verify core behavior and integration output. |
 
 ## Pathway audit
 
